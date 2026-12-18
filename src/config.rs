@@ -204,10 +204,13 @@ impl Config {
                 file.seek(SeekFrom::Start(0))?;
                 write!(file, "{}", std::process::id())?;
                 file.flush()?;
+                // Windows locks are mandatory, so others read the PID from an unlocked copy.
+                std::fs::write(self.state.join("watch.pid"), std::process::id().to_string())?;
                 Ok(WatchLock(file))
             }
             Err(_) => {
-                let who = read_pid(&mut file)
+                let who = self
+                    .watcher_pid(&mut file)
                     .map(|pid| format!(" (PID {pid})"))
                     .unwrap_or_default();
                 Err(Error::new(
@@ -226,7 +229,8 @@ impl Config {
         }
         let mut file = private(&path, false)?;
         if file.try_lock().is_err() {
-            let who = read_pid(&mut file)
+            let who = self
+                .watcher_pid(&mut file)
                 .map(|pid| format!(" (PID {pid})"))
                 .unwrap_or_default();
             return Err(Error::new(
@@ -237,6 +241,12 @@ impl Config {
             ));
         }
         Ok(())
+    }
+    fn watcher_pid(&self, lock: &mut File) -> Option<String> {
+        private(&self.state.join("watch.pid"), false)
+            .ok()
+            .and_then(|mut file| read_pid(&mut file))
+            .or_else(|| read_pid(lock))
     }
     pub async fn wait_flood(&self) -> Result<()> {
         wait_flood_path(&self.state.join("flood")).await

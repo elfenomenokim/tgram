@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- On Windows, the busy message for a second watcher names the running watcher's PID.
+
 ## 0.1.1 - 2026-12-18
 
 ### Added
