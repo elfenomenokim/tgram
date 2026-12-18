@@ -1,0 +1,31 @@
+[workspace]
+
+[package]
+name = "tgram"
+version = "0.1.0"
+edition = "2024"
+description = "An unofficial Telegram CLI for reading conversations and verifying sends from your terminal."
+license = "MIT"
+repository = "https://github.com/elfenomenokim/tgram"
+readme = "README.md"
+keywords = ["telegram", "mtproto", "cli", "archive"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+clap = { version = "4.6", features = ["derive"] }
+grammers-client = { version = "0.12", features = ["markdown"] }
+grammers-session = "0.12"
+clap_complete = "4.6"
+libsql = { version = "0.10", default-features = false, features = ["core"] }
+jiff = "0.2"
+rpassword = "7"
+base64 = "0.22"
+qrcodegen = "1.8"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+regex-lite = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt", "signal", "time", "process", "io-util"] }
+toml = "1"
+
+tempfile = "3"

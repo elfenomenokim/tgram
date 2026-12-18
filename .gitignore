@@ -1,0 +1,7 @@
+/target/
+!Cargo.lock
+*.session*
+*.db*
+*.sqlite*
+*.env
+config.toml

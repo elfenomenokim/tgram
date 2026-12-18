@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a workflow or command.
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Version and platform
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do today?
+      description: Describe the current behavior with synthetic data.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Example command and expected output
+      description: Do not include real messages or credentials.
+    validations:
+      required: true

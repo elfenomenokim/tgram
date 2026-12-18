@@ -1,0 +1,30 @@
+name: Bug report
+description: Describe a reproducible CLI problem with synthetic data.
+body:
+  - type: markdown
+    attributes:
+      value: Never include personal messages, session files or credentials. Report vulnerabilities privately.
+  - type: input
+    id: version
+    attributes:
+      label: tgram version
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system and architecture
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Command and steps with fake values
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result, including the exit code
+    validations:
+      required: true

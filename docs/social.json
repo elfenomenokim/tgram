@@ -1,0 +1,16 @@
+{
+  "name": "tgram",
+  "sentence": "An unofficial Telegram CLI for reading conversations and verifying sends from your terminal.",
+  "tag": "RUST · UNOFFICIAL",
+  "terminal": [
+    "$ tgram send me 'Map' --dry-run --json",
+    "delivery: not_started",
+    "messages: 1",
+    "resolved: false"
+  ],
+  "flow": [
+    "Choose an exact chat",
+    "Send only on request",
+    "Read back the returned IDs"
+  ]
+}
