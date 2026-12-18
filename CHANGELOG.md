@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 - 2026-12-18
+
+### Added
+
+- `delete-chat PEER --yes` deletes a group or channel you created, for everyone.
+
+## 0.1.0 - 2026-12-18
 
 ### Added
 

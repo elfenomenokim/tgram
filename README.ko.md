@@ -250,7 +250,7 @@ FTS5 세 글자 색인으로, `회의`처럼 짧은 말은 문자열로 찾습�
   `title`, `kind`, `member_count`, `approval_needed`만 보여 주고
   (`joined: false`) 참여하지 않습니다. `--yes`를 주면 참여합니다. 참여 전에
   차단 정책을 확인하며, 초대가 대화방 신원을 숨겨 정책을 확인할 수 없으면
-  거부합니다. `leave PEER`로 그룹이나 채널에서 나갑니다.
+  거부합니다. `leave PEER`로 그룹이나 채널에서 나가고, 직접 만든 방은 `delete-chat PEER --yes`로 모두에게서 지웁니다.
 - `invite PEER`는 내가 관리하는 대화방의 활성 초대 링크를 `count`와
   `invites`로 보여 줍니다. `invite PEER --create --yes`는 링크를 새로 만들어
   돌려줍니다. 초대 해시는 오류 메시지나 로그에 넣지 않습니다.

@@ -617,6 +617,26 @@ impl Account<'_> {
                         .await?;
                 }
             }
+            "delete-chat" => {
+                if kind == PeerKind::User {
+                    return Err(wrong_type());
+                }
+                config::pace(&marker).await?;
+                begin();
+                if kind == PeerKind::Channel {
+                    self.c
+                        .invoke(&f::channels::DeleteChannel {
+                            channel: target.into(),
+                        })
+                        .await?;
+                } else {
+                    self.c
+                        .invoke(&f::messages::DeleteChat {
+                            chat_id: target.id.bare_id_unchecked(),
+                        })
+                        .await?;
+                }
+            }
             "ban" | "unban" | "kick" | "promote" | "demote" => {
                 if kind == PeerKind::User || (kind != PeerKind::Channel && a.name != "kick") {
                     return Err(wrong_type());

@@ -2,7 +2,7 @@
 
 [package]
 name = "tgram"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "An unofficial Telegram CLI for reading conversations and verifying sends from your terminal."
 license = "MIT"

@@ -251,7 +251,7 @@ a folder does not delete its conversations. Shared folders are listed only.
   an invite link only shows `title`, `kind`, `member_count` and `approval_needed`
   (`joined: false`) and joins nothing; `--yes` joins. The block policy is checked
   against the resolved chat first, and an invite that hides the chat identity is
-  refused when the policy cannot be checked. `leave PEER` leaves a group or channel.
+  refused when the policy cannot be checked. `leave PEER` leaves a group or channel; `delete-chat PEER --yes` deletes one you created, for everyone.
 - `invite PEER` lists the active invite links of a chat you administer, with
   `count` and `invites`; `invite PEER --create --yes` creates a link and returns
   it. Invite hashes are never included in error messages or logs.

@@ -324,8 +324,8 @@ impl Account<'_> {
             }
             "folder-add" | "folder-remove" => self.folders(a, out, Some(&chat)).await,
             "invite" => self.invite(a, &chat, out).await,
-            "archive" | "unarchive" | "join" | "leave" | "mute" | "unmute" | "ban" | "unban"
-            | "kick" | "promote" | "demote" => self.manage(a, &chat, out).await,
+            "archive" | "unarchive" | "join" | "leave" | "delete-chat" | "mute" | "unmute"
+            | "ban" | "unban" | "kick" | "promote" | "demote" => self.manage(a, &chat, out).await,
             "message" => self.message(a, &chat).await,
             "members" => self.people(a, Some(&chat)).await,
             "thread" | "comments" | "topics" => self.discussion(a, &chat).await,

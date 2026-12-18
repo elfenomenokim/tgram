@@ -365,6 +365,11 @@ fn build(only: Option<&str>) -> Command {
             "TITLE",
         ),
         ("leave", "Leave a group or channel", "PEER"),
+        (
+            "delete-chat",
+            "Delete a group or channel you created, for everyone",
+            "PEER",
+        ),
         ("ban", "Ban one member", "GROUP USER"),
         ("unban", "Clear restrictions for one member", "GROUP USER"),
         ("kick", "Remove a member, allowing rejoin", "GROUP USER"),
@@ -555,6 +560,7 @@ fn managed(name: &str) -> bool {
             | "unmute"
             | "join"
             | "leave"
+            | "delete-chat"
             | "ban"
             | "unban"
             | "kick"
